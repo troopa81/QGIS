@@ -21,6 +21,7 @@
 #include "qgis_core.h"
 #include "qgis_sip.h"
 #include "qgsdatacollectionitem.h"
+#include "qobjectuniqueptr.h"
 
 #include <QString>
 
@@ -74,13 +75,13 @@ class CORE_EXPORT QgsZipItem : public QgsDataCollectionItem
     /**
      * Creates a new data item from the specified path.
      */
-    static QgsDataItem *itemFromPath( QgsDataItem *parent, const QString &path, const QString &name ) SIP_FACTORY;
+    static QObjectUniquePtr<QgsDataItem> itemFromPath( QgsDataItem *parent, const QString &path, const QString &name );
 
     /**
     * Creates a new data item from the specified path.
     * \note available in Python as itemFromFilePath
     */
-    static QgsDataItem *itemFromPath( QgsDataItem *parent, const QString &filePath, const QString &name, const QString &path ) SIP_FACTORY SIP_PYNAME( itemFromFilePath );
+    static QObjectUniquePtr<QgsDataItem> itemFromPath( QgsDataItem *parent, const QString &filePath, const QString &name, const QString &path ) SIP_PYNAME( itemFromFilePath );
 
     static QIcon iconZip();
 

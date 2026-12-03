@@ -156,12 +156,12 @@ QVector<QgsDataItem *> QgsZipItem::createChildren()
   return children;
 }
 
-QgsDataItem *QgsZipItem::itemFromPath( QgsDataItem *parent, const QString &path, const QString &name )
+QObjectUniquePtr<QgsDataItem> QgsZipItem::itemFromPath( QgsDataItem *parent, const QString &path, const QString &name )
 {
   return itemFromPath( parent, path, name, path );
 }
 
-QgsDataItem *QgsZipItem::itemFromPath( QgsDataItem *parent, const QString &filePath, const QString &name, const QString &path )
+QObjectUniquePtr<QgsDataItem> QgsZipItem::itemFromPath( QgsDataItem *parent, const QString &filePath, const QString &name, const QString &path )
 {
   const QString scanZipSetting = QgsSettingsRegistryCore::settingsScanZipInBrowser->value();
   QStringList zipFileList;

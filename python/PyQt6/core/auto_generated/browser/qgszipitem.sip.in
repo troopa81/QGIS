@@ -56,12 +56,12 @@ Constructor
    Will be removed in QGIS 5.0.
 %End
 
-    static QgsDataItem *itemFromPath( QgsDataItem *parent, const QString &path, const QString &name ) /Factory/;
+    static QObjectUniquePtr<QgsDataItem> itemFromPath( QgsDataItem *parent, const QString &path, const QString &name );
 %Docstring
 Creates a new data item from the specified path.
 %End
 
-    static QgsDataItem *itemFromPath( QgsDataItem *parent, const QString &filePath, const QString &name, const QString &path ) /Factory,PyName=itemFromFilePath/;
+    static QObjectUniquePtr<QgsDataItem> itemFromPath( QgsDataItem *parent, const QString &filePath, const QString &name, const QString &path ) /PyName=itemFromFilePath/;
 %Docstring
 Creates a new data item from the specified path.
 
