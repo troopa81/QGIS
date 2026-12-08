@@ -4631,7 +4631,7 @@ QList<QgsMapLayer *> QgsMapBoxGlStyleConverter::createSubLayers() const
       if ( source->type() == Qgis::MapBoxGlStyleSourceType::Raster && source->name() == sourceName )
       {
         const QgsMapBoxGlStyleRasterSource *rasterSource = qgis::down_cast< const QgsMapBoxGlStyleRasterSource * >( source );
-        rl.reset( rasterSource->toRasterLayer() );
+        rl = rasterSource->toRasterLayer();
         rl->pipe()->setDataDefinedProperties( subLayer.dataDefinedProperties() );
         break;
       }
@@ -4843,7 +4843,7 @@ bool QgsMapBoxGlStyleRasterSource::setFromJson( const QVariantMap &json, QgsMapB
   return true;
 }
 
-QgsRasterLayer *QgsMapBoxGlStyleRasterSource::toRasterLayer() const
+std::unique_ptr<QgsRasterLayer> QgsMapBoxGlStyleRasterSource::toRasterLayer() const
 {
   QVariantMap parts;
   parts.insert( u"type"_s, u"xyz"_s );
@@ -4858,7 +4858,7 @@ QgsRasterLayer *QgsMapBoxGlStyleRasterSource::toRasterLayer() const
   parts.insert( u"zmin"_s, QString::number( mMinZoom ) );
 
   auto rl = std::make_unique< QgsRasterLayer >( QgsProviderRegistry::instance()->encodeUri( u"wms"_s, parts ), name(), u"wms"_s );
-  return rl.release();
+  return rl;
 }
 
 //

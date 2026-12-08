@@ -274,7 +274,7 @@ class CORE_EXPORT QgsMapBoxGlStyleRasterSource : public QgsMapBoxGlStyleAbstract
      *
      * The caller takes ownership of the returned layer.
      */
-    QgsRasterLayer *toRasterLayer() const SIP_FACTORY;
+    std::unique_ptr<QgsRasterLayer> toRasterLayer() const;
 
   private:
     QStringList mTiles;
