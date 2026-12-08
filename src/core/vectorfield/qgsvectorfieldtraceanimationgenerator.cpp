@@ -35,7 +35,7 @@ QgsVectorFieldTraceAnimationGenerator::QgsVectorFieldTraceAnimationGenerator(
   mParticleField->updateSize( mRendererContext );
 }
 
-QgsVectorFieldTraceAnimationGenerator *QgsVectorFieldTraceAnimationGenerator::fromMeshLayer( QgsMeshLayer *layer, const QgsRenderContext &rendererContext )
+std::unique_ptr<QgsVectorFieldTraceAnimationGenerator> QgsVectorFieldTraceAnimationGenerator::fromMeshLayer( QgsMeshLayer *layer, const QgsRenderContext &rendererContext )
 {
   if ( !layer || !layer->dataProvider() )
     return nullptr;
@@ -46,8 +46,9 @@ QgsVectorFieldTraceAnimationGenerator *QgsVectorFieldTraceAnimationGenerator::fr
   if ( !layer->triangularMesh() || !layer->nativeMesh() )
     return nullptr;
 
-  return new QgsVectorFieldTraceAnimationGenerator( layer, rendererContext );
+  return std::unique_ptr<QgsVectorFieldTraceAnimationGenerator>( new QgsVectorFieldTraceAnimationGenerator( layer, rendererContext ) );
 }
+
 QgsVectorFieldTraceAnimationGenerator::QgsVectorFieldTraceAnimationGenerator( QgsMeshLayer *layer, const QgsRenderContext &rendererContext )
   : mRendererContext( rendererContext )
 {

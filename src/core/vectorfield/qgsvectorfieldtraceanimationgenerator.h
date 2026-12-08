@@ -64,7 +64,7 @@ class CORE_EXPORT QgsVectorFieldTraceAnimationGenerator SIP_NODEFAULTCTORS
      *
      * The caller takes ownership of the returned generator.
      */
-    static QgsVectorFieldTraceAnimationGenerator *fromMeshLayer( QgsMeshLayer *layer, const QgsRenderContext &rendererContext ) SIP_FACTORY;
+    static std::unique_ptr<QgsVectorFieldTraceAnimationGenerator> fromMeshLayer( QgsMeshLayer *layer, const QgsRenderContext &rendererContext );
 
     QgsVectorFieldTraceAnimationGenerator( const QgsVectorFieldTraceAnimationGenerator &other );
 

@@ -33,7 +33,7 @@ mesh layers and any other layer type able to expose a vector field.
 %End
   public:
 
-    static QgsVectorFieldTraceAnimationGenerator *fromMeshLayer( QgsMeshLayer *layer, const QgsRenderContext &rendererContext ) /Factory/;
+    static std::unique_ptr<QgsVectorFieldTraceAnimationGenerator> fromMeshLayer( QgsMeshLayer *layer, const QgsRenderContext &rendererContext );
 %Docstring
 Returns a generator for the active vector dataset of ``layer``, or
 ``None`` if the layer has no vector dataset to animate.
