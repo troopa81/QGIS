@@ -70,7 +70,7 @@ QgsPointCloudLayer::QgsPointCloudLayer( const QString &uri, const QString &baseN
     setDataSource( uri, baseName, providerLib, providerOptions, providerFlags );
   }
 
-  setLegend( QgsMapLayerLegend::defaultPointCloudLegend( this ) );
+  setLegend( QgsMapLayerLegend::defaultPointCloudLegend( this ).release() );
   connect( this, &QgsPointCloudLayer::subsetStringChanged, this, &QgsMapLayer::configChanged );
   connect( undoStack(), &QUndoStack::indexChanged, this, &QgsMapLayer::layerModified );
   connect( this, &QgsMapLayer::layerModified, this, [this] { triggerRepaint(); } );

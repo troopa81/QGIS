@@ -61,24 +61,24 @@ QDomElement QgsMapLayerLegend::writeXml( QDomDocument &doc, const QgsReadWriteCo
   return elem;
 }
 
-QgsMapLayerLegend *QgsMapLayerLegend::defaultVectorLegend( QgsVectorLayer *vl )
+std::unique_ptr<QgsMapLayerLegend> QgsMapLayerLegend::defaultVectorLegend( QgsVectorLayer *vl )
 {
-  return new QgsDefaultVectorLayerLegend( vl );
+  return std::make_unique<QgsDefaultVectorLayerLegend>( vl );
 }
 
-QgsMapLayerLegend *QgsMapLayerLegend::defaultRasterLegend( QgsRasterLayer *rl )
+std::unique_ptr<QgsMapLayerLegend> QgsMapLayerLegend::defaultRasterLegend( QgsRasterLayer *rl )
 {
-  return new QgsDefaultRasterLayerLegend( rl );
+  return std::make_unique<QgsDefaultRasterLayerLegend>( rl );
 }
 
-QgsMapLayerLegend *QgsMapLayerLegend::defaultMeshLegend( QgsMeshLayer *ml )
+std::unique_ptr<QgsMapLayerLegend> QgsMapLayerLegend::defaultMeshLegend( QgsMeshLayer *ml )
 {
-  return new QgsDefaultMeshLayerLegend( ml );
+  return std::make_unique<QgsDefaultMeshLayerLegend>( ml );
 }
 
-QgsMapLayerLegend *QgsMapLayerLegend::defaultPointCloudLegend( QgsPointCloudLayer *layer )
+std::unique_ptr<QgsMapLayerLegend> QgsMapLayerLegend::defaultPointCloudLegend( QgsPointCloudLayer *layer )
 {
-  return new QgsDefaultPointCloudLayerLegend( layer );
+  return std::make_unique<QgsDefaultPointCloudLayerLegend>( layer );
 }
 
 // -------------------------------------------------------------------------

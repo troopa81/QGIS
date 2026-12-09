@@ -684,7 +684,7 @@ QMimeData *QgsBrowserModel::mimeData( const QModelIndexList &indexes ) const
       }
     }
   }
-  return QgsMimeDataUtils::encodeUriList( lst );
+  return QgsMimeDataUtils::encodeUriList( lst ).release();
 }
 
 bool QgsBrowserModel::dropMimeData( const QMimeData *data, Qt::DropAction action, int, int, const QModelIndex &parent )

@@ -2062,7 +2062,7 @@ bool QgsVectorLayer::readXml( const QDomNode &layer_node, QgsReadWriteContext &c
   setDependencies( sources );
 
   if ( !mSetLegendFromStyle )
-    setLegend( QgsMapLayerLegend::defaultVectorLegend( this ) );
+    setLegend( QgsMapLayerLegend::defaultVectorLegend( this ).release() );
 
   // read extent
   if ( mReadFlags & QgsMapLayer::FlagReadExtentFromXml )
@@ -2169,7 +2169,7 @@ void QgsVectorLayer::setDataSourcePrivate( const QString &dataSource, const QStr
     }
 
     if ( !mSetLegendFromStyle )
-      setLegend( QgsMapLayerLegend::defaultVectorLegend( this ) );
+      setLegend( QgsMapLayerLegend::defaultVectorLegend( this ).release() );
 
     if ( mDataProvider->capabilities() & Qgis::VectorProviderCapability::CreateLabeling )
     {

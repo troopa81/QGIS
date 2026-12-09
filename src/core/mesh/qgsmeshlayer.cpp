@@ -72,7 +72,7 @@ QgsMeshLayer::QgsMeshLayer( const QString &meshLayerPath, const QString &baseNam
   }
   QgsMeshLayer::setDataSourcePrivate( meshLayerPath, baseName, providerKey, providerOptions, flags );
   resetDatasetGroupTreeItem();
-  setLegend( QgsMapLayerLegend::defaultMeshLegend( this ) );
+  setLegend( QgsMapLayerLegend::defaultMeshLegend( this ).release() );
 
   if ( isValid() && options.loadDefaultStyle )
   {

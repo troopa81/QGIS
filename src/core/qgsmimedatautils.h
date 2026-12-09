@@ -248,7 +248,7 @@ class CORE_EXPORT QgsMimeDataUtils
     /**
      * Encodes a URI list to a new QMimeData object.
      */
-    static QMimeData *encodeUriList( const UriList &layers ) SIP_FACTORY;
+    static std::unique_ptr<QMimeData> encodeUriList( const UriList &layers );
 
     static bool isUriList( const QMimeData *data );
 

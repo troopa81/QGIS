@@ -81,9 +81,9 @@ void TestQgsMimeDataUtils::testEncodeDecode()
   QgsMimeDataUtils::UriList uriList;
   uriList << uri;
 
-  QMimeData *mimeData = QgsMimeDataUtils::encodeUriList( uriList );
+  std::unique_ptr<QMimeData> mimeData = QgsMimeDataUtils::encodeUriList( uriList );
 
-  const QgsMimeDataUtils::Uri uriDecoded( QgsMimeDataUtils::decodeUriList( mimeData ).at( 0 ) );
+  const QgsMimeDataUtils::Uri uriDecoded( QgsMimeDataUtils::decodeUriList( mimeData.get() ).at( 0 ) );
 
   QCOMPARE( uriDecoded.name, uri.name );
   QCOMPARE( uriDecoded.providerKey, uri.providerKey );
@@ -93,7 +93,7 @@ void TestQgsMimeDataUtils::testEncodeDecode()
   QCOMPARE( uriDecoded.wkbType, Qgis::WkbType::PointZ );
   QCOMPARE( uriDecoded.filePath, u"/home/me/my data.jpg"_s );
 
-  QgsMimeDataUtils::decodeUriList( mimeData );
+  QgsMimeDataUtils::decodeUriList( mimeData.get() );
 
   // Encode representation:
   const QString data( uri.data() );
@@ -127,9 +127,9 @@ void TestQgsMimeDataUtils::testLayerFromProject()
   QVERIFY( vl2->isValid() );
   project->addMapLayer( vl2 );
 
-  QMimeData *mimeData = QgsMimeDataUtils::encodeUriList( QgsMimeDataUtils::UriList() << QgsMimeDataUtils::Uri( vl1 ) << QgsMimeDataUtils::Uri( vl2 ) );
+  std::unique_ptr<QMimeData> mimeData = QgsMimeDataUtils::encodeUriList( QgsMimeDataUtils::UriList() << QgsMimeDataUtils::Uri( vl1 ) << QgsMimeDataUtils::Uri( vl2 ) );
 
-  const QgsMimeDataUtils::Uri uriDecoded( QgsMimeDataUtils::decodeUriList( mimeData ).at( 0 ) );
+  const QgsMimeDataUtils::Uri uriDecoded( QgsMimeDataUtils::decodeUriList( mimeData.get() ).at( 0 ) );
   QCOMPARE( uriDecoded.mapLayer( project ), vl1 );
   QCOMPARE( uriDecoded.wkbType, Qgis::WkbType::LineString );
   bool owner = false;
@@ -137,18 +137,17 @@ void TestQgsMimeDataUtils::testLayerFromProject()
   QCOMPARE( uriDecoded.vectorLayer( owner, error, project ), vl1 );
   QVERIFY( !owner );
   QVERIFY( error.isEmpty() );
-  const QgsMimeDataUtils::Uri uriDecoded2( QgsMimeDataUtils::decodeUriList( mimeData ).at( 1 ) );
+  const QgsMimeDataUtils::Uri uriDecoded2( QgsMimeDataUtils::decodeUriList( mimeData.get() ).at( 1 ) );
   QCOMPARE( uriDecoded2.mapLayer( project ), vl2 );
   QCOMPARE( uriDecoded2.vectorLayer( owner, error, project ), vl2 );
   QVERIFY( !owner );
   QVERIFY( error.isEmpty() );
-  delete mimeData;
 
   // fake a uri with same layerId, but from a different application instance
   QgsMimeDataUtils::Uri uri( vl1 );
   uri.pId = u"1"_s;
   mimeData = QgsMimeDataUtils::encodeUriList( QgsMimeDataUtils::UriList() << uri );
-  const QgsMimeDataUtils::Uri uriDecoded3( QgsMimeDataUtils::decodeUriList( mimeData ).at( 0 ) );
+  const QgsMimeDataUtils::Uri uriDecoded3( QgsMimeDataUtils::decodeUriList( mimeData.get() ).at( 0 ) );
   QVERIFY( !uriDecoded3.mapLayer( project ) );
   QVERIFY( !uriDecoded3.vectorLayer( owner, error, project ) );
   QVERIFY( !owner );
@@ -158,7 +157,7 @@ void TestQgsMimeDataUtils::testLayerFromProject()
   QgsMimeDataUtils::Uri uri2( vl1 );
   uri2.layerId = u"xcxxcv"_s;
   mimeData = QgsMimeDataUtils::encodeUriList( QgsMimeDataUtils::UriList() << uri2 );
-  const QgsMimeDataUtils::Uri uriDecoded4( QgsMimeDataUtils::decodeUriList( mimeData ).at( 0 ) );
+  const QgsMimeDataUtils::Uri uriDecoded4( QgsMimeDataUtils::decodeUriList( mimeData.get() ).at( 0 ) );
   QVERIFY( !uriDecoded4.mapLayer( project ) );
   QVERIFY( !uriDecoded4.vectorLayer( owner, error, project ) );
   QVERIFY( !owner );
@@ -174,7 +173,7 @@ void TestQgsMimeDataUtils::testLayerFromProject()
   QgsMimeDataUtils::Uri uri3( points );
   uri3.layerId = u"xcxxcv"_s;
   mimeData = QgsMimeDataUtils::encodeUriList( QgsMimeDataUtils::UriList() << uri3 );
-  const QgsMimeDataUtils::Uri uriDecoded5( QgsMimeDataUtils::decodeUriList( mimeData ).at( 0 ) );
+  const QgsMimeDataUtils::Uri uriDecoded5( QgsMimeDataUtils::decodeUriList( mimeData.get() ).at( 0 ) );
   QVERIFY( !uriDecoded5.mapLayer( project ) );
   QCOMPARE( uriDecoded5.wkbType, Qgis::WkbType::Point );
   QgsVectorLayer *res = uriDecoded5.vectorLayer( owner, error, project );

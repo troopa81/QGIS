@@ -199,7 +199,7 @@ create a new layer corresponding to the URI.
     };
     typedef QList<QgsMimeDataUtils::Uri> UriList;
 
-    static QMimeData *encodeUriList( const UriList &layers ) /Factory/;
+    static std::unique_ptr<QMimeData> encodeUriList( const UriList &layers );
 %Docstring
 Encodes a URI list to a new QMimeData object.
 %End

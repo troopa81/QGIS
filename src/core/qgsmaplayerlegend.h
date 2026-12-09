@@ -103,19 +103,19 @@ class CORE_EXPORT QgsMapLayerLegend : public QObject
     // TODO: support for layer tree view delegates
 
     //! Create new legend implementation for vector layer
-    static QgsMapLayerLegend *defaultVectorLegend( QgsVectorLayer *vl ) SIP_FACTORY;
+    static std::unique_ptr<QgsMapLayerLegend> defaultVectorLegend( QgsVectorLayer *vl );
 
     //! Create new legend implementation for raster layer
-    static QgsMapLayerLegend *defaultRasterLegend( QgsRasterLayer *rl ) SIP_FACTORY;
+    static std::unique_ptr<QgsMapLayerLegend> defaultRasterLegend( QgsRasterLayer *rl );
 
     //! Create new legend implementation for mesh layer
-    static QgsMapLayerLegend *defaultMeshLegend( QgsMeshLayer *ml ) SIP_FACTORY;
+    static std::unique_ptr<QgsMapLayerLegend> defaultMeshLegend( QgsMeshLayer *ml );
 
     /**
      * Create new legend implementation for a point cloud \a layer.
      * \since QGIS 3.18
      */
-    static QgsMapLayerLegend *defaultPointCloudLegend( QgsPointCloudLayer *layer ) SIP_FACTORY;
+    static std::unique_ptr<QgsMapLayerLegend> defaultPointCloudLegend( QgsPointCloudLayer *layer );
 
   signals:
     //! Emitted when existing items/nodes got invalid and should be replaced by new ones

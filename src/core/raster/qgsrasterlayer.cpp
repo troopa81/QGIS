@@ -746,7 +746,7 @@ void QgsRasterLayer::init()
 
   mRasterType = Qgis::RasterLayerType::GrayOrUndefined;
 
-  whileBlocking( this )->setLegend( QgsMapLayerLegend::defaultRasterLegend( this ) );
+  whileBlocking( this )->setLegend( QgsMapLayerLegend::defaultRasterLegend( this ).release() );
 
   setRendererForDrawingStyle( Qgis::RasterDrawingStyle::Undefined );
 

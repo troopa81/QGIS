@@ -211,9 +211,9 @@ bool QgsMimeDataUtils::isUriList( const QMimeData *data )
   return data->hasFormat( QGIS_URILIST_MIMETYPE );
 }
 
-QMimeData *QgsMimeDataUtils::encodeUriList( const QgsMimeDataUtils::UriList &layers )
+std::unique_ptr<QMimeData> QgsMimeDataUtils::encodeUriList( const QgsMimeDataUtils::UriList &layers )
 {
-  QMimeData *mimeData = new QMimeData();
+  auto mimeData = std::make_unique<QMimeData>();
 
   mimeData->setData( QGIS_URILIST_MIMETYPE, uriListToByteArray( layers ) );
   return mimeData;

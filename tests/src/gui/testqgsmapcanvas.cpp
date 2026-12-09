@@ -490,7 +490,7 @@ void TestQgsMapCanvas::testDragDrop()
   uri.name = u"name"_s;
   uri.providerKey = u"test"_s;
   list << uri;
-  data.reset( QgsMimeDataUtils::encodeUriList( list ) );
+  data = QgsMimeDataUtils::encodeUriList( list );
   event = std::make_unique<QDragEnterEvent>( QPoint( 10, 10 ), Qt::CopyAction, data.get(), Qt::LeftButton, Qt::NoModifier );
   mCanvas->dragEnterEvent( event.get() );
   // still not accepted by default

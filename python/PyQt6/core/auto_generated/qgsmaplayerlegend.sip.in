@@ -87,22 +87,22 @@ layer node. Ownership is transferred to the caller.
 %End
 
 
-    static QgsMapLayerLegend *defaultVectorLegend( QgsVectorLayer *vl ) /Factory/;
+    static std::unique_ptr<QgsMapLayerLegend> defaultVectorLegend( QgsVectorLayer *vl );
 %Docstring
 Create new legend implementation for vector layer
 %End
 
-    static QgsMapLayerLegend *defaultRasterLegend( QgsRasterLayer *rl ) /Factory/;
+    static std::unique_ptr<QgsMapLayerLegend> defaultRasterLegend( QgsRasterLayer *rl );
 %Docstring
 Create new legend implementation for raster layer
 %End
 
-    static QgsMapLayerLegend *defaultMeshLegend( QgsMeshLayer *ml ) /Factory/;
+    static std::unique_ptr<QgsMapLayerLegend> defaultMeshLegend( QgsMeshLayer *ml );
 %Docstring
 Create new legend implementation for mesh layer
 %End
 
-    static QgsMapLayerLegend *defaultPointCloudLegend( QgsPointCloudLayer *layer ) /Factory/;
+    static std::unique_ptr<QgsMapLayerLegend> defaultPointCloudLegend( QgsPointCloudLayer *layer );
 %Docstring
 Create new legend implementation for a point cloud ``layer``.
 

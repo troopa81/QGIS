@@ -115,7 +115,7 @@ void TestQgsFileWidget::testDroppedFiles()
   uri.uri = TEST_DATA_DIR + u"/mesh/quad_and_triangle.2dm"_s;
   QgsMimeDataUtils::UriList uriList;
   uriList << uri;
-  mime.reset( QgsMimeDataUtils::encodeUriList( uriList ) );
+  mime = QgsMimeDataUtils::encodeUriList( uriList );
   event = std::make_unique<QDropEvent>( QPointF( 1, 1 ), Qt::CopyAction, mime.get(), Qt::LeftButton, Qt::NoModifier );
   qobject_cast<QgsFileDropEdit *>( w->lineEdit() )->dropEvent( event.get() );
   QCOMPARE( w->lineEdit()->text(), QString( TEST_DATA_DIR + u"/mesh/quad_and_triangle.2dm"_s ) );
