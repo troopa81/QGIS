@@ -36,7 +36,7 @@ std::unique_ptr<QgsTransaction> QgsTransaction::create( const QString &connStrin
   return QgsProviderRegistry::instance()->createTransaction( providerKey, connString );
 }
 
-QgsTransaction *QgsTransaction::create( const QSet<QgsVectorLayer *> &layers )
+std::unique_ptr<QgsTransaction> QgsTransaction::create( const QSet<QgsVectorLayer *> &layers )
 {
   if ( layers.isEmpty() )
     return nullptr;
@@ -57,7 +57,7 @@ QgsTransaction *QgsTransaction::create( const QSet<QgsVectorLayer *> &layers )
       }
     }
   }
-  return transaction.release();
+  return transaction;
 }
 
 

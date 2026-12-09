@@ -70,7 +70,7 @@ class CORE_EXPORT QgsTransaction : public QObject SIP_ABSTRACT
      * All layers are expected to have the same connection string and data
      * provider.
      */
-    static QgsTransaction *create( const QSet<QgsVectorLayer *> &layers ) SIP_FACTORY;
+    static std::unique_ptr<QgsTransaction> create( const QSet<QgsVectorLayer *> &layers );
 
     ~QgsTransaction() override;
 

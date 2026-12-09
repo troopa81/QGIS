@@ -50,7 +50,7 @@ Create a transaction for the specified connection string ``connString``
 and provider with ``providerKey``.
 %End
 
-    static QgsTransaction *create( const QSet<QgsVectorLayer *> &layers ) /Factory/;
+    static std::unique_ptr<QgsTransaction> create( const QSet<QgsVectorLayer *> &layers );
 %Docstring
 Create a transaction which includes the ``layers``. All layers are
 expected to have the same connection string and data provider.
