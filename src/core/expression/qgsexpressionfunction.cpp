@@ -8621,7 +8621,7 @@ static QVariant executeGeomOverlay(
 
     if ( !context->hasCachedValue( cacheLayer ) ) // should check for same crs. if not the same we could think to reproject target layer before charging cache
     {
-      cachedTarget.reset( targetLayer->materialize( request ) );
+      cachedTarget = targetLayer->materialize( request );
       if ( layerCanBeCached )
       {
         context->setCachedValue( cacheLayer, QVariant::fromValue( cachedTarget ) );

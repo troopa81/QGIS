@@ -1594,7 +1594,7 @@ QPair<QgsGeometryCheckContext *, QMap<QString, QgsFeaturePool *>> TestQgsGeometr
   for ( auto it = layers.begin(); it != layers.end(); it++ )
   {
     const QString layerFile = it.key();
-    QgsVectorLayer *layer = ( new QgsVectorLayer( testDataDir.absoluteFilePath( layerFile ), layerFile ) )->materialize( QgsFeatureRequest() );
+    QgsVectorLayer *layer = ( new QgsVectorLayer( testDataDir.absoluteFilePath( layerFile ), layerFile ) )->materialize( QgsFeatureRequest() ).release();
     Q_ASSERT( layer && layer->isValid() );
     layers[layerFile] = layer->id();
     layer->dataProvider()->enterUpdateMode();

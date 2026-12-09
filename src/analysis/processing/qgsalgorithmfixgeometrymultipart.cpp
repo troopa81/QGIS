@@ -142,8 +142,8 @@ QVariantMap QgsFixGeometryMultipartAlgorithm::processAlgorithm( const QVariantMa
 
   const QgsGeometryMultipartCheck check( &checkContext, QVariantMap() );
 
-  QgsVectorLayer *fixedLayer = input->materialize( QgsFeatureRequest() );
-  QgsVectorDataProviderFeaturePool featurePool = QgsVectorDataProviderFeaturePool( fixedLayer );
+  std::unique_ptr<QgsVectorLayer> fixedLayer = input->materialize( QgsFeatureRequest() );
+  QgsVectorDataProviderFeaturePool featurePool = QgsVectorDataProviderFeaturePool( fixedLayer.get() );
   QMap<QString, QgsFeaturePool *> featurePools;
   featurePools.insert( fixedLayer->id(), &featurePool );
 

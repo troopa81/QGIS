@@ -169,7 +169,7 @@ class CORE_EXPORT QgsFeatureSource
      * for its ownership.
      *
      */
-    QgsVectorLayer *materialize( const QgsFeatureRequest &request, QgsFeedback *feedback = nullptr ) SIP_FACTORY;
+    std::unique_ptr<QgsVectorLayer> materialize( const QgsFeatureRequest &request, QgsFeedback *feedback = nullptr );
 
     /**
      * Returns an enum value representing the presence of a valid spatial index on the source,

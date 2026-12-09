@@ -133,7 +133,7 @@ QgsFeatureIds QgsFeatureSource::allFeatureIds() const
   return ids;
 }
 
-QgsVectorLayer *QgsFeatureSource::materialize( const QgsFeatureRequest &request, QgsFeedback *feedback )
+std::unique_ptr<QgsVectorLayer> QgsFeatureSource::materialize( const QgsFeatureRequest &request, QgsFeedback *feedback )
 {
   const Qgis::WkbType outWkbType = ( request.flags() & Qgis::FeatureRequestFlag::NoGeometry ) ? Qgis::WkbType::NoGeometry : wkbType();
   const QgsCoordinateReferenceSystem crs = request.coordinateTransform().isValid() ? request.coordinateTransform().destinationCrs()
@@ -186,7 +186,7 @@ QgsVectorLayer *QgsFeatureSource::materialize( const QgsFeatureRequest &request,
     layer->dataProvider()->addFeature( f, QgsFeatureSink::FastInsert );
   }
 
-  return layer.release();
+  return layer;
 }
 
 Qgis::SpatialIndexPresence QgsFeatureSource::hasSpatialIndex() const
