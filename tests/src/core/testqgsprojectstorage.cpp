@@ -163,10 +163,10 @@ void TestQgsProjectStorage::testMemoryStorage()
 
   // let's use the aux storage as well - so that the project will include aux database as well
   const int fldCnt0 = layer1->fields().count();
-  QgsAuxiliaryLayer *layerAux = prj1.auxiliaryStorage()->createAuxiliaryLayer( layer1->fields().at( 0 ), layer1 );
-  layer1->setAuxiliaryLayer( layerAux );
-  layerAux->addAttribute( QgsField( "fld_aux", QMetaType::Type::Int ) );
-  layerAux->commitChanges();
+  std::unique_ptr<QgsAuxiliaryLayer> layerAux = prj1.auxiliaryStorage()->createAuxiliaryLayer( layer1->fields().at( 0 ), layer1 );
+  layer1->setAuxiliaryLayer( layerAux.release() );
+  layer1->auxiliaryLayer()->addAttribute( QgsField( "fld_aux", QMetaType::Type::Int ) );
+  layer1->auxiliaryLayer()->commitChanges();
   QCOMPARE( fldCnt0, 6 );
   QCOMPARE( layer1->fields().count(), 7 );
 

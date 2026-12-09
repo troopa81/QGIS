@@ -101,7 +101,7 @@ class CORE_EXPORT QgsAuxiliaryLayer : public QgsVectorLayer
      *
      * \param layer The layer for which the clone is made
      */
-    QgsAuxiliaryLayer *clone( QgsVectorLayer *layer ) const SIP_FACTORY;
+    std::unique_ptr<QgsAuxiliaryLayer> clone( QgsVectorLayer *layer ) const;
 
     /**
      * An auxiliary layer is not spatial. This method returns a spatial
@@ -398,7 +398,7 @@ class CORE_EXPORT QgsAuxiliaryStorage
      *
      * \returns A new auxiliary layer or NULLPTR if an error happened.
      */
-    QgsAuxiliaryLayer *createAuxiliaryLayer( const QgsField &field, QgsVectorLayer *layer ) const SIP_FACTORY;
+    std::unique_ptr<QgsAuxiliaryLayer> createAuxiliaryLayer( const QgsField &field, QgsVectorLayer *layer ) const;
 
     /**
      * Removes a table from the auxiliary storage.

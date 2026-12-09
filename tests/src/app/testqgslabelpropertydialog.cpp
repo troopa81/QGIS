@@ -68,14 +68,14 @@ class TestQgsLabelPropertyDialog : public QObject
 
       // create auxiliary layer
       const QgsField field = vl->fields().field( 1 );
-      QgsAuxiliaryLayer *al = QgsProject::instance()->auxiliaryStorage()->createAuxiliaryLayer( field, vl );
-      vl->setAuxiliaryLayer( al );
+      std::unique_ptr<QgsAuxiliaryLayer> al = QgsProject::instance()->auxiliaryStorage()->createAuxiliaryLayer( field, vl );
+      vl->setAuxiliaryLayer( al.release() );
 
       // create auxiliary field for BufferDraw
       QgsAuxiliaryLayer::createProperty( QgsPalLayerSettings::Property::BufferDraw, vl );
       const QgsPropertyDefinition def = QgsPalLayerSettings::propertyDefinitions()[static_cast<int>( QgsPalLayerSettings::Property::BufferDraw )];
       const QString propName = QgsAuxiliaryLayer::nameFromProperty( def, true );
-      QCOMPARE( int( al->featureCount() ), 0 );
+      QCOMPARE( int( vl->auxiliaryLayer()->featureCount() ), 0 );
 
       const QgsFeatureId fid = 0;
       QVariant val = vl->getFeature( fid ).attribute( propName );
@@ -95,7 +95,7 @@ class TestQgsLabelPropertyDialog : public QObject
       }
 
       // check auxiliary values
-      QCOMPARE( int( al->featureCount() ), 1 );
+      QCOMPARE( int( vl->auxiliaryLayer()->featureCount() ), 1 );
       val = vl->getFeature( fid ).attribute( propName );
       QCOMPARE( val.toInt(), 1 );
 

@@ -50,11 +50,11 @@ void QgsNewAuxiliaryLayerDialog::accept()
   if ( idx >= 0 )
   {
     const QgsField field = mLayer->fields().field( idx );
-    QgsAuxiliaryLayer *alayer = QgsProject::instance()->auxiliaryStorage()->createAuxiliaryLayer( field, mLayer );
+    std::unique_ptr<QgsAuxiliaryLayer> alayer = QgsProject::instance()->auxiliaryStorage()->createAuxiliaryLayer( field, mLayer );
 
     if ( alayer )
     {
-      mLayer->setAuxiliaryLayer( alayer );
+      mLayer->setAuxiliaryLayer( alayer.release() );
     }
     else
     {

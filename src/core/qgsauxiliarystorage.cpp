@@ -95,10 +95,10 @@ QgsAuxiliaryLayer::QgsAuxiliaryLayer( const QString &pkField, const QString &fil
   mJoinInfo.setJoinFieldNamesBlockList( QStringList() << u"rowid"_s ); // introduced by ogr provider
 }
 
-QgsAuxiliaryLayer *QgsAuxiliaryLayer::clone( QgsVectorLayer *target ) const
+std::unique_ptr<QgsAuxiliaryLayer> QgsAuxiliaryLayer::clone( QgsVectorLayer *target ) const
 {
   QgsAuxiliaryStorage::duplicateTable( source(), target->id() );
-  return new QgsAuxiliaryLayer( mJoinInfo.targetFieldName(), mFileName, target->id(), target );
+  return std::make_unique<QgsAuxiliaryLayer>( mJoinInfo.targetFieldName(), mFileName, target->id(), target );
 }
 
 bool QgsAuxiliaryLayer::clear()
@@ -709,9 +709,9 @@ bool QgsAuxiliaryStorage::save() const
   }
 }
 
-QgsAuxiliaryLayer *QgsAuxiliaryStorage::createAuxiliaryLayer( const QgsField &field, QgsVectorLayer *layer ) const
+std::unique_ptr<QgsAuxiliaryLayer> QgsAuxiliaryStorage::createAuxiliaryLayer( const QgsField &field, QgsVectorLayer *layer ) const
 {
-  QgsAuxiliaryLayer *alayer = nullptr;
+  std::unique_ptr<QgsAuxiliaryLayer> alayer;
 
   if ( mValid && layer )
   {
@@ -727,7 +727,7 @@ QgsAuxiliaryLayer *QgsAuxiliaryStorage::createAuxiliaryLayer( const QgsField &fi
       }
     }
 
-    alayer = new QgsAuxiliaryLayer( field.name(), currentFileName(), table, layer );
+    alayer = std::make_unique<QgsAuxiliaryLayer>( field.name(), currentFileName(), table, layer );
     alayer->startEditing();
   }
 

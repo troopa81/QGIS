@@ -349,7 +349,7 @@ QgsVectorLayer *QgsVectorLayer::clone() const
   layer->setEditFormConfig( editFormConfig() );
 
   if ( auto *lAuxiliaryLayer = auxiliaryLayer() )
-    layer->setAuxiliaryLayer( lAuxiliaryLayer->clone( layer ) );
+    layer->setAuxiliaryLayer( lAuxiliaryLayer->clone( layer ).release() );
 
   layer->mElevationProperties = mElevationProperties->clone();
   layer->mElevationProperties->setParent( layer );
@@ -6409,7 +6409,7 @@ bool QgsVectorLayer::loadAuxiliaryLayer( const QgsAuxiliaryStorage &storage, con
 
   if ( storage.isValid() && !joinKey.isEmpty() )
   {
-    QgsAuxiliaryLayer *alayer = nullptr;
+    std::unique_ptr<QgsAuxiliaryLayer> alayer;
 
     int idx = fields().lookupField( joinKey );
 
@@ -6419,7 +6419,7 @@ bool QgsVectorLayer::loadAuxiliaryLayer( const QgsAuxiliaryStorage &storage, con
 
       if ( alayer )
       {
-        setAuxiliaryLayer( alayer );
+        setAuxiliaryLayer( alayer.release() );
         rc = true;
       }
     }

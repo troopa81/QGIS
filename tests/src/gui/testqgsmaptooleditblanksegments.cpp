@@ -274,9 +274,9 @@ void TestQgsMapToolEditBlankSegments::testAuxiliaryStorageAutoCreation()
   mPropertyButton->init( propertyKey, mSymbolLayer->dataDefinedProperties(), QgsSymbolLayer::propertyDefinitions(), mLayer.get(), true );
 
   QgsAuxiliaryStorage storage;
-  QgsAuxiliaryLayer *layer = storage.createAuxiliaryLayer( mLayer->fields().field( "pk" ), mLayer.get() );
+  std::unique_ptr<QgsAuxiliaryLayer> layer = storage.createAuxiliaryLayer( mLayer->fields().field( "pk" ), mLayer.get() );
   layer->startEditing();
-  mLayer->setAuxiliaryLayer( layer );
+  mLayer->setAuxiliaryLayer( layer.release() );
 
   TestQgsMapToolUtils utils( mMapToolEditBlankSegments.get() );
 
@@ -289,13 +289,13 @@ void TestQgsMapToolEditBlankSegments::testAuxiliaryStorageAutoCreation()
   QCOMPARE( fieldIndex, 2 );
   QCOMPARE( mMapToolEditBlankSegments->mBlankSegmentsFieldIndex, 2 );
 
-  QCOMPARE( layer->featureCount(), 0 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 0 );
 
   utils.mouseClick( 4, 1, Qt::LeftButton );
   utils.mouseMove( 7, 1 );
   utils.mouseClick( 7, 1, Qt::LeftButton );
 
-  QCOMPARE( layer->featureCount(), 1 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 1 );
 
   QgsFeature feat = mLayer->getFeature( 1 );
   QVERIFY( feat.isValid() );
@@ -331,7 +331,7 @@ void TestQgsMapToolEditBlankSegments::testAuxiliaryStorageAutoCreation()
   QCOMPARE( newProperty.propertyType(), Qgis::PropertyType::Expression );
   QCOMPARE( newProperty.expressionString(), "coalesce(\"auxiliary_storage_symbol_blanksegments_2\",'(((5 5)))')" );
 
-  QCOMPARE( layer->featureCount(), 1 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 1 );
 
   // create blank segment
   utils.mouseClick( 11, 2, Qt::LeftButton );
@@ -340,7 +340,7 @@ void TestQgsMapToolEditBlankSegments::testAuxiliaryStorageAutoCreation()
 
   QCOMPARE( nbRubberBandVisible(), 2 ); // the one created + start point
 
-  QCOMPARE( layer->featureCount(), 1 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 1 );
 
   feat = mLayer->getFeature( 1 );
   QVERIFY( feat.isValid() );

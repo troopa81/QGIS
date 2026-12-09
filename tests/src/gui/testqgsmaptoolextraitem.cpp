@@ -314,9 +314,9 @@ void TestQgsMapToolExtraItem::testAuxiliaryStorageAutoCreation()
   mPropertyButton->init( propertyKey, mSymbolLayer->dataDefinedProperties(), QgsSymbolLayer::propertyDefinitions(), mLayer.get(), true );
 
   QgsAuxiliaryStorage storage;
-  QgsAuxiliaryLayer *layer = storage.createAuxiliaryLayer( mLayer->fields().field( "pk" ), mLayer.get() );
+  std::unique_ptr<QgsAuxiliaryLayer> layer = storage.createAuxiliaryLayer( mLayer->fields().field( "pk" ), mLayer.get() );
   layer->startEditing();
-  mLayer->setAuxiliaryLayer( layer );
+  mLayer->setAuxiliaryLayer( layer.release() );
 
   TestQgsMapToolUtils utilsAdd( mMapToolAddExtraItems.get() );
 
@@ -331,7 +331,7 @@ void TestQgsMapToolExtraItem::testAuxiliaryStorageAutoCreation()
   QCOMPARE( fieldIndex, 2 );
   QCOMPARE( mMapToolAddExtraItems->mExtraItemsFieldIndex, 2 );
 
-  QCOMPARE( layer->featureCount(), 0 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 0 );
 
   // create 3 extra items
   utilsAdd.mouseClick( 2, 3, Qt::LeftButton );
@@ -343,7 +343,7 @@ void TestQgsMapToolExtraItem::testAuxiliaryStorageAutoCreation()
   utilsAdd.mouseClick( 6, 7, Qt::LeftButton );
   QCOMPARE( nbRubberBandVisible(), 3 );
 
-  QCOMPARE( layer->featureCount(), 1 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 1 );
 
   QgsFeature feat = mLayer->getFeature( 1 );
   QVERIFY( feat.isValid() );
@@ -379,13 +379,13 @@ void TestQgsMapToolExtraItem::testAuxiliaryStorageAutoCreation()
   QCOMPARE( newProperty.propertyType(), Qgis::PropertyType::Expression );
   QCOMPARE( newProperty.expressionString(), "coalesce(\"auxiliary_storage_symbol_extraitems_2\",'5 5')" );
 
-  QCOMPARE( layer->featureCount(), 1 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 1 );
 
   // create 1 extra item
   utilsAdd.mouseClick( 4, 2, Qt::LeftButton );
   QCOMPARE( nbRubberBandVisible(), 1 );
 
-  QCOMPARE( layer->featureCount(), 1 );
+  QCOMPARE( mLayer->auxiliaryLayer()->featureCount(), 1 );
 
   feat = mLayer->getFeature( 1 );
   QVERIFY( feat.isValid() );
