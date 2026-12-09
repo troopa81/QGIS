@@ -336,7 +336,7 @@ QList<QgsMapLayer *> QgsLayerDefinition::loadLayerDefinitionLayersInternal( QDom
   while ( !layerElem.isNull() )
   {
     const QString type = layerElem.attribute( u"type"_s );
-    QgsMapLayer *layer = nullptr;
+    std::unique_ptr<QgsMapLayer> layer;
 
     bool ok = false;
     const Qgis::LayerType layerType = QgsMapLayerFactory::typeFromString( type, ok );
@@ -345,11 +345,11 @@ QList<QgsMapLayer *> QgsLayerDefinition::loadLayerDefinitionLayersInternal( QDom
       switch ( layerType )
       {
         case Qgis::LayerType::Vector:
-          layer = new QgsVectorLayer();
+          layer = std::make_unique<QgsVectorLayer>();
           break;
 
         case Qgis::LayerType::Raster:
-          layer = new QgsRasterLayer();
+          layer = std::make_unique<QgsRasterLayer>();
           break;
 
         case Qgis::LayerType::Plugin:
@@ -360,23 +360,23 @@ QList<QgsMapLayer *> QgsLayerDefinition::loadLayerDefinitionLayersInternal( QDom
         }
 
         case Qgis::LayerType::Mesh:
-          layer = new QgsMeshLayer();
+          layer = std::make_unique<QgsMeshLayer>();
           break;
 
         case Qgis::LayerType::VectorTile:
-          layer = new QgsVectorTileLayer;
+          layer = std::make_unique<QgsVectorTileLayer>();
           break;
 
         case Qgis::LayerType::PointCloud:
-          layer = new QgsPointCloudLayer();
+          layer = std::make_unique<QgsPointCloudLayer>();
           break;
 
         case Qgis::LayerType::TiledScene:
-          layer = new QgsTiledSceneLayer;
+          layer = std::make_unique<QgsTiledSceneLayer>();
           break;
 
         case Qgis::LayerType::Group:
-          layer = new QgsGroupLayer( QString(), QgsGroupLayer::LayerOptions( QgsCoordinateTransformContext() ) );
+          layer = std::make_unique<QgsGroupLayer>( QString(), QgsGroupLayer::LayerOptions( QgsCoordinateTransformContext() ) );
           break;
 
         case Qgis::LayerType::Annotation:
@@ -389,7 +389,7 @@ QList<QgsMapLayer *> QgsLayerDefinition::loadLayerDefinitionLayersInternal( QDom
       // always add the layer, even if the source is invalid -- this allows users to fix the source
       // at a later stage and still retain all the layer properties intact
       layer->readLayerXml( layerElem, context );
-      layers << layer;
+      layers << layer.release();
     }
     else
     {

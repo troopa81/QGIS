@@ -90,7 +90,7 @@ class CORE_EXPORT QgsPluginLayerRegistry
      * Returns new layer if corresponding plugin has been found else returns NULLPTR.
      * \note parameter uri has been added in QGIS 2.10
      */
-    QgsPluginLayer *createLayer( const QString &typeName, const QString &uri = QString() ) SIP_FACTORY;
+    std::unique_ptr<QgsPluginLayer> createLayer( const QString &typeName, const QString &uri = QString() );
 
   private:
 #ifdef SIP_RUN

@@ -1923,7 +1923,7 @@ bool QgsProject::addLayer( const QDomElement &layerElem, QList<QDomNode> &broken
     case Qgis::LayerType::Plugin:
     {
       const QString typeName = layerElem.attribute( u"name"_s );
-      mapLayer.reset( QgsApplication::pluginLayerRegistry()->createLayer( typeName ) );
+      mapLayer = QgsApplication::pluginLayerRegistry()->createLayer( typeName );
       break;
     }
 

@@ -118,7 +118,7 @@ QgsPluginLayerType *QgsPluginLayerRegistry::pluginLayerType( const QString &type
 }
 
 
-QgsPluginLayer *QgsPluginLayerRegistry::createLayer( const QString &typeName, const QString &uri )
+std::unique_ptr<QgsPluginLayer> QgsPluginLayerRegistry::createLayer( const QString &typeName, const QString &uri )
 {
   QgsPluginLayerType *type = pluginLayerType( typeName );
   if ( !type )
@@ -128,7 +128,7 @@ QgsPluginLayer *QgsPluginLayerRegistry::createLayer( const QString &typeName, co
   }
 
   if ( !uri.isEmpty() )
-    return type->createLayer( uri );
+    return std::unique_ptr<QgsPluginLayer>( type->createLayer( uri ) );
   else
-    return type->createLayer();
+    return std::unique_ptr<QgsPluginLayer>( type->createLayer() );
 }
